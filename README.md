@@ -1,137 +1,247 @@
 # 💪 FitnessApp
 
-Modern ve kapsamlı bir Flutter fitness uygulaması. Firebase Authentication ile güvenli kullanıcı yönetimi, çok dilli destek ve responsive tasarım.
+A modern and comprehensive Flutter fitness application featuring Firebase Authentication for secure user management, multi-language support, and responsive design.
 
-## ✨ Özellikler
+## ✨ Features
 
-- 🔐 **Firebase Authentication** - Güvenli kullanıcı kayıt ve giriş sistemi
-- 🌍 **Çok Dilli Destek** - Türkçe ve İngilizce dil seçenekleri
-- 📱 **Responsive Tasarım** - Tüm ekran boyutlarına uyumlu arayüz
-- 🏋️ **Antrenman Yönetimi** - Detaylı antrenman planları ve takibi
-- 👤 **Profil Yönetimi** - Kullanıcı bilgileri ve ayarları
-- 🎨 **Modern UI/UX** - Material Design 3 ile şık arayüz
-- 🔄 **State Management** - Provider ile etkin durum yönetimi
-- 📊 **Antrenman İstatistikleri** - Kalori, süre ve ilerleme takibi
+- 🔐 **Firebase Authentication** - Secure user registration and login system
+- 🌍 **Multi-Language Support** - Turkish and English language options
+- 📱 **Responsive Design** - Adaptive UI for all screen sizes
+- 🏋️ **Workout Management** - Detailed workout plans and tracking
+- 👤 **Profile Management** - User information and settings
+- 🎨 **Modern UI/UX** - Elegant interface with Material Design 3
+- 🔄 **State Management** - Efficient state handling with Provider
+- 📊 **Workout Statistics** - Track calories, duration, and progress
 
-## 🚀 Kurulum
+## 🛠️ Tech Stack & Architecture
 
-### Gereksinimler
+### Architecture Pattern
+This project follows a **Clean Architecture** approach with clear separation of concerns:
 
-- Flutter SDK (3.0+)
-- Dart SDK (3.0+)
-- Firebase hesabı ve proje kurulumu
-- Android Studio / VS Code
+- **Presentation Layer** (`/screens`) - UI components and user interactions
+- **Business Logic Layer** (`/services`) - Application logic and data processing
+- **Data Layer** (`/models`) - Data structures and entities
+- **Utilities** (`/utils`) - Helper functions and validators
 
-### Adımlar
+### State Management
+- **Provider Pattern** - Reactive state management for locale changes and app-wide state
+- **StatefulWidget** - Local state management for screen-specific data
 
-1. Projeyi klonlayın:
+### Design Patterns Used
+- **Singleton Pattern** - For services (AuthService)
+- **Factory Pattern** - For creating model instances
+- **Provider Pattern** - For dependency injection and state management
+- **Repository Pattern** - For data access abstraction
+
+## 📦 Dependencies
+
+### Core Dependencies
+```yaml
+dependencies:
+  flutter: sdk: flutter
+  cupertino_icons: ^1.0.8        # iOS-style icons
+  
+  # Firebase
+  firebase_core: ^3.6.0          # Firebase SDK core
+  firebase_auth: ^5.3.1          # Authentication
+  cloud_firestore: ^5.4.4        # Cloud database
+  
+  # State Management & Storage
+  provider: ^6.1.1               # State management
+  shared_preferences: ^2.2.2     # Local storage
+```
+
+### Dev Dependencies
+```yaml
+dev_dependencies:
+  flutter_test: sdk: flutter
+  flutter_lints: ^5.0.0          # Linting rules
+```
+
+### Package Purposes
+
+| Package | Purpose | Usage |
+|---------|---------|-------|
+| `firebase_core` | Firebase initialization | Core Firebase functionality |
+| `firebase_auth` | User authentication | Email/password authentication, user sessions |
+| `cloud_firestore` | NoSQL database | Store user data, workout plans, progress |
+| `provider` | State management | Manage app state, locale changes |
+| `shared_preferences` | Local storage | Save user preferences, language settings |
+| `cupertino_icons` | Icons | iOS-style icons |
+
+## 🚀 Getting Started
+
+### Prerequisites
+
+- **Flutter SDK** (3.6.1 or higher)
+- **Dart SDK** (3.0 or higher)
+- **Firebase Account** and project setup
+- **IDE**: Android Studio, VS Code, or IntelliJ IDEA
+
+### Installation Steps
+
+1. **Clone the repository:**
 ```bash
 git clone https://github.com/UmutDiler0/FitnessApp.git
 cd FitnessApp
 ```
 
-2. Bağımlılıkları yükleyin:
+2. **Install dependencies:**
 ```bash
 flutter pub get
 ```
 
-3. Firebase yapılandırmasını tamamlayın:
-   - `android/app/google-services.json` dosyasını ekleyin
-   - `lib/firebase_options.dart` dosyasını kontrol edin
+3. **Firebase Configuration:**
+   - Create a new Firebase project at [Firebase Console](https://console.firebase.google.com/)
+   - Add Android/iOS apps to your Firebase project
+   - Download `google-services.json` (Android) and place it in `android/app/`
+   - Download `GoogleService-Info.plist` (iOS) and place it in `ios/Runner/`
+   - Ensure `lib/firebase_options.dart` is properly configured
 
-4. Uygulamayı çalıştırın:
+4. **Enable Firebase Services:**
+   - Enable **Authentication** (Email/Password method)
+   - Create a **Cloud Firestore** database
+   - Set up Firestore security rules
+
+5. **Run the application:**
 ```bash
 flutter run
 ```
 
-## 📦 Kullanılan Paketler
+## 📱 App Screens
 
-- **firebase_core** - Firebase temel kütüphanesi
-- **firebase_auth** - Kimlik doğrulama
-- **cloud_firestore** - Veritabanı
-- **provider** - State management
-- **shared_preferences** - Yerel veri saklama
-- **intl** - Çok dilli destek
+### Authentication Flow
+- **Splash Screen** - App initialization and loading
+- **Login Screen** - User authentication
+- **Register Screen** - New user registration
+- **Forgot Password Screen** - Password reset functionality
 
-## 📱 Ekranlar
+### Main Features
+- **Main Navigation Screen** - Bottom navigation with 3 tabs
+- **Home Screen** - Workout categories and quick actions
+- **Workout Overview Screen** - List of available workouts
+- **Workout Detail Screen** - Detailed workout information and exercises
+- **Profile Screen** - User profile, settings, and language preferences
 
-- **Splash Screen** - Uygulama açılış ekranı
-- **Login Screen** - Kullanıcı giriş ekranı
-- **Register Screen** - Yeni kullanıcı kayıt ekranı
-- **Forgot Password** - Şifre sıfırlama
-- **Home Screen** - Ana sayfa ve antrenman seçimi
-- **Workout Overview** - Antrenman listesi
-- **Workout Detail** - Detaylı antrenman bilgileri
-- **Profile Screen** - Kullanıcı profili ve ayarlar
-
-## 🏗️ Proje Yapısı
+## 🏗️ Project Structure
 
 ```
 lib/
-├── main.dart                 # Uygulama giriş noktası
-├── firebase_options.dart     # Firebase yapılandırması
-├── l10n/                     # Çoklu dil desteği
-│   ├── app_localizations.dart
-│   └── locale_provider.dart
-├── models/                   # Veri modelleri
-│   └── workout_data.dart
-├── screens/                  # UI ekranları
-│   ├── splash_screen.dart
-│   ├── login_screen.dart
-│   ├── register_screen.dart
-│   ├── forgot_password_screen.dart
-│   ├── main_navigation_screen.dart
-│   ├── home_screen.dart
-│   ├── workout_overview_screen.dart
-│   ├── workout_detail_screen.dart
-│   └── profile_screen.dart
-├── services/                 # İş mantığı servisleri
-│   └── auth_service.dart
-├── theme/                    # Tema ve stil
-│   └── app_theme.dart
-└── utils/                    # Yardımcı fonksiyonlar
-    ├── validators.dart
-    ├── responsive.dart
-    └── localization_helper.dart
+├── main.dart                          # Application entry point
+├── firebase_options.dart              # Firebase configuration
+│
+├── l10n/                              # Localization
+│   ├── app_localizations.dart         # Translation texts
+│   └── locale_provider.dart           # Language state management
+│
+├── models/                            # Data Models
+│   └── workout_data.dart              # Workout data structure
+│
+├── screens/                           # UI Screens
+│   ├── splash_screen.dart             # Initial loading screen
+│   ├── login_screen.dart              # Login UI
+│   ├── register_screen.dart           # Registration UI
+│   ├── forgot_password_screen.dart    # Password reset UI
+│   ├── main_navigation_screen.dart    # Bottom navigation
+│   ├── home_screen.dart               # Home page
+│   ├── workout_overview_screen.dart   # Workout list
+│   ├── workout_detail_screen.dart     # Workout details
+│   └── profile_screen.dart            # User profile & settings
+│
+├── services/                          # Business Logic
+│   └── auth_service.dart              # Authentication logic
+│
+├── theme/                             # Theming
+│   └── app_theme.dart                 # App theme configuration
+│
+└── utils/                             # Utilities
+    ├── validators.dart                # Input validation
+    ├── responsive.dart                # Responsive helpers
+    └── localization_helper.dart       # Localization utilities
 ```
 
-## 🔧 Yapılandırma
+## 🔧 Configuration
 
-### Firebase Kurulumu
+### Firebase Setup
 
-1. [Firebase Console](https://console.firebase.google.com/) üzerinden yeni proje oluşturun
-2. Android ve iOS uygulamalarını kaydedin
-3. Authentication servisini etkinleştirin (Email/Password)
-4. Cloud Firestore veritabanını oluşturun
-5. Yapılandırma dosyalarını projeye ekleyin
+1. Create a new project at [Firebase Console](https://console.firebase.google.com/)
+2. Register your Android and iOS apps
+3. Enable **Email/Password Authentication**
+4. Create a **Cloud Firestore** database
+5. Add configuration files to the project
 
-### Dil Desteği
+### Localization
 
-Uygulama varsayılan olarak Türkçe ve İngilizce dillerini destekler. Yeni dil eklemek için:
-- `lib/l10n/app_localizations.dart` dosyasını düzenleyin
-- İlgili çevirileri ekleyin
+The app supports **Turkish** and **English** by default. To add a new language:
+1. Edit `lib/l10n/app_localizations.dart`
+2. Add translations for the new language
+3. Update the `supportedLocales` list in `main.dart`
 
-## 🤝 Katkıda Bulunma
+### Theme Customization
 
-1. Bu repository'yi fork edin
-2. Yeni bir branch oluşturun (`git checkout -b feature/yeni-ozellik`)
-3. Değişikliklerinizi commit edin (`git commit -am 'Yeni özellik eklendi'`)
-4. Branch'inizi push edin (`git push origin feature/yeni-ozellik`)
-5. Pull Request oluşturun
+Modify `lib/theme/app_theme.dart` to customize:
+- Primary and secondary colors
+- Typography
+- Component themes
+- Dark mode support (if implemented)
 
-## 📄 Lisans
+## 🏛️ Architecture Overview
 
-Bu proje MIT lisansı altında lisanslanmıştır.
+```
+┌─────────────────────────────────────────────┐
+│            Presentation Layer               │
+│  (Screens, Widgets, UI Components)          │
+└─────────────────┬───────────────────────────┘
+                  │
+                  ↓
+┌─────────────────────────────────────────────┐
+│         Business Logic Layer                │
+│     (Services, State Management)            │
+└─────────────────┬───────────────────────────┘
+                  │
+                  ↓
+┌─────────────────────────────────────────────┐
+│            Data Layer                       │
+│  (Models, Firebase, Local Storage)          │
+└─────────────────────────────────────────────┘
+```
 
-## 👨‍💻 Geliştirici
+### Data Flow
+1. **User Interaction** → Screen receives input
+2. **Service Call** → Screen calls business logic in services
+3. **Data Processing** → Service processes data and communicates with Firebase
+4. **State Update** → Provider notifies listeners of state changes
+5. **UI Update** → Screen rebuilds with new data
+
+## 🤝 Contributing
+
+Contributions are welcome! Please follow these steps:
+
+1. Fork the repository
+2. Create a new branch (`git checkout -b feature/amazing-feature`)
+3. Commit your changes (`git commit -am 'Add amazing feature'`)
+4. Push to the branch (`git push origin feature/amazing-feature`)
+5. Open a Pull Request
+
+### Code Style
+- Follow [Effective Dart](https://dart.dev/guides/language/effective-dart) guidelines
+- Use meaningful variable and function names
+- Write comments for complex logic
+- Keep functions small and focused
+
+## 📄 License
+
+This project is licensed under the MIT License - see the LICENSE file for details.
+
+## 👨‍💻 Developer
 
 **Umut Diler**
 - GitHub: [@UmutDiler0](https://github.com/UmutDiler0)
 
-## 📞 İletişim
+## 📞 Contact
 
-Sorularınız veya önerileriniz için issue açabilirsiniz.
+For questions or suggestions, please open an issue.
 
 ---
 
-⭐ Bu projeyi beğendiyseniz yıldız vermeyi unutmayın!
+⭐ If you like this project, please give it a star!
